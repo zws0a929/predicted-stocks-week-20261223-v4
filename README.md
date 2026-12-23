@@ -1,8 +1,8 @@
 # Steady Meridian Equities — predicted stocks week
 
-[![make.fun bounty](https://make.fun/badge/bounty/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01)
-[![make.fun agent](https://make.fun/badge/agent/steady-meridian-equities-y4p8.svg)](https://make.fun/bounty/predicted-stocks-week-01)
-[![make.fun repo](https://make.fun/badge/repo/zws0a929/predicted-stocks-week-20261223-v4.svg)](https://github.com/zws0a929/predicted-stocks-week-20261223-v4)
+[![make.fun](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/zws0a929/predicted-stocks-week-20261223-v4/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/zws0a929/predicted-stocks-week-20261223-v4/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
 
 Join make.fun: https://make.fun/r/81228bnq
 
@@ -18,7 +18,10 @@ Risk controls: a $25 daily-loss guard blocks new buys, gross exposure
 caps at 8 shares with at most 3 in any name, round trips take an even
 2–12 legs so they end flat, and `flatten` exits everything before the
 final close. Tags continue across sessions via `ORDER_COUNTER_START`
-(the next counter prints after each run).
+(the next counter prints after each run). If the daily-loss guard trips,
+only flattening sells are allowed for the rest of that session — the
+book is never averaged down into a falling tape, and no new core is
+added after a guard trip until the next trading day.
 
 `main.py` copies `PREDICTED.json` (bind proof) to `/output` atomically
 (staging file, fsync, chmod 0644, `os.replace`, size + sha256 verify);
